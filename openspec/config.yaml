@@ -1,0 +1,110 @@
+schema: spec-driven
+
+context: |
+  AcademyHub - educational institution Management System
+  Monorepo: academyhub-mobile (React Native), academyhub-backend (Go), academyhub-frontend (Next.js)
+
+  Tech Stack:
+  - Backend: Go 1.25, Gin, GORM, PostgreSQL 14+, Redis 7+, JWT
+  - Mobile: React Native 0.80, TypeScript, RN Paper v5, Jotai, TanStack Query
+  - Frontend: Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Redux Toolkit
+  - RBAC: 7 roles (admin, teacher, guardian, student, partner, doctor, security)
+  - Bahasa: Bilingual (EN + ID), UI strings via i18n
+
+  Key Rules Hierarchy:
+  1. User instructions > AcademyHub AGENTS.md > .agents/rules/* > .agents/skills/* > .github/
+  2. RULES > SKILLS - AcademyHub architectural rules ALWAYS override skill suggestions
+  3. SUPREME LAW - Backend Clean Architecture (Handler→DTO→Service→Repo) is non-negotiable
+
+rules:
+  proposal:
+    - Specify affected layers: backend / mobile / frontend / cross-layer
+    - Include RBAC implications (which roles affected, permission keys format: module.feature_name)
+    - Specify API version: v1 (web) or mobile/v1 (mobile)
+    - Reference AGENTS.md for project overview and domain context
+    - Reference .agents/rules/backend/main.md for architectural principles
+    - Reference .agents/rules/mobile/main.md for mobile conventions
+    - Reference .agents/rules/workflow/main.md for execution protocols
+
+  specs:
+    - Use ADDED/MODIFIED/REMOVED delta format for requirements
+    - Cover success AND error scenarios
+    - Include RBAC permission keys: module.feature_name format
+    - Backend specs MUST reference:
+      - .agents/rules/backend/refs/clean-architecture.md (DTO→Service→Repo rules)
+      - .agents/rules/backend/refs/anti-patterns.md (forbidden patterns)
+      - .agents/rules/backend/refs/database-guardrails.md (DB access rules)
+      - .agents/rules/backend/refs/http-response.md (utils.HandleResponse usage)
+      - .agents/rules/backend/refs/code-splitting-error-handling.md (error handling, RBAC seeding)
+    - Mobile specs MUST reference:
+      - .agents/rules/mobile/refs/ui-purity.md (design token usage, no hardcoded values)
+      - .agents/rules/mobile/refs/separation-of-concerns.md (dumb screens, smart hooks)
+      - .agents/rules/mobile/refs/performance.md (FlashList, memo patterns)
+      - .agents/rules/mobile/refs/query-structure.md (atomWithQuery pattern)
+      - .agents/rules/mobile/refs/api-mapping.md (type safety, field naming alignment)
+      - .agents/rules/mobile/refs/rbac-ui-consistency.md (PermissionGuard, ReadOnlyBadge)
+    - Frontend specs (reference only) MUST reference:
+      - .agents/rules/frontend/refs/component-architecture.md (shadcn/ui patterns, cn() utility)
+      - .agents/rules/frontend/refs/state-management.md (Redux + RTK Query patterns)
+      - .agents/rules/frontend/refs/api-integration.md (RTK Query endpoints, auth flow)
+      - .agents/rules/frontend/refs/rbac-middleware.md (JWT middleware, role mapping)
+
+  design:
+    - Follow Clean Architecture: handler → dto → service → repository (backend)
+    - Use design tokens exclusively, NO hardcoded colors/spacing (mobile)
+    - Backend design MUST reference:
+      - .agents/rules/backend/refs/clean-architecture.md (layer rules, DTO patterns)
+      - .agents/rules/backend/refs/file-structure.md (file naming: *_handler.go, *_service.go, *_repository.go)
+      - .agents/rules/backend/refs/import-organization.md (std→third-party→internal→pkg)
+      - .agents/rules/backend/refs/code-style.md (naming conventions)
+      - .agents/rules/backend/refs/database-guardrails.md (GORM usage, query safety)
+      - .agents/rules/backend/refs/database-migrations.md (Goose single-file format, Expand→Migrate→Contract)
+      - .agents/rules/backend/refs/code-splitting-error-handling.md (300-line limit, error types, RBAC seeding)
+      - .agents/rules/backend/refs/best-practices.md (AcademyHub-specific patterns)
+      - .agents/rules/backend/refs/backend-scripts.md (script usage and conventions)
+    - Mobile design MUST reference:
+      - .agents/rules/mobile/refs/ui-purity.md (Surface mode="flat", design tokens)
+      - .agents/rules/mobile/refs/ui-styling-architecture.md (no inline styles, elevated MD3)
+      - .agents/rules/mobile/refs/standard-list-item.md (StandardListItem mandatory usage)
+      - .agents/rules/mobile/refs/global-components-bilingual.md (GlobalDetailScreen, i18n structure)
+      - .agents/rules/mobile/refs/unified-camera.md (CommonCamera, openCamera helper)
+      - .agents/rules/mobile/refs/upload-protocol.md (2-step upload: multipart then JSON reference)
+      - .agents/rules/mobile/refs/debounce-pattern.md (useEffect debounce, event handler cleanup)
+      - .agents/rules/mobile/refs/typescript-tolerance.md (handling pre-existing TS errors)
+      - .agents/rules/mobile/refs/single-query-instance.md (no duplicate query hook calls)
+      - .agents/rules/mobile/refs/terminal-discipline.md (rtk prefix for all commands)
+      - .agents/rules/mobile/refs/debugging.md (react-native-debugger-mcp mandatory for UI bugs)
+      - .agents/rules/mobile/refs/enhancements-admission-refactor.md (dropdown patterns, native components)
+    - Frontend design (reference only) MUST reference:
+      - .agents/rules/frontend/refs/module-structure.md (route groups, kebab-case naming)
+      - .agents/rules/frontend/refs/component-architecture.md (shadcn/ui composition, cn() utility)
+      - .agents/rules/frontend/refs/form-validation.md (React Hook Form + Zod, Indonesian errors)
+      - .agents/rules/frontend/refs/rbac-middleware.md (JWT validation, role mapping)
+
+  tasks:
+    - Break into atomic chunks per layer (backend/mobile/frontend)
+    - Each task must have verification criteria
+    - Backend tasks: rtk go build ./... && rtk golangci-lint run ./... && rtk go test ./...
+    - Mobile tasks: cd academyhub-mobile && yarn tsc --noEmit
+    - Frontend tasks: cd academyhub-frontend && rtk pnpm run build
+
+  verification:
+    - Evidence files required in .sisyphus/evidence/ for each task
+    - QA scenarios must be automated (no "user manually tests")
+    - Reference .agents/rules/workflow/refs/evidence-based-verification.md for evidence format
+    - Reference .agents/rules/workflow/refs/skills-integration.md for skill loading per task type
+
+  skills:
+    - Backend tasks: load golang-gin-api, golang-error-handling, golang-security
+    - Mobile screen: load academyhub-screen, react-native-standard-list
+    - Mobile service: load academyhub-service, react-native-best-practices
+    - Mobile debug: load academyhub-debug (MANDATORY react-native-debugger-mcp before fixing)
+    - Full reference: .agents/rules/workflow/refs/skills-integration.md
+
+  superpowers-integration:
+    - New feature: /opsx:propose → Plan Agent → task() delegation → /opsx:archive
+    - Bug fix: systematic-debugging → fix → verification-before-completion
+    - Research: explore/librarian agents → synthesize
+    - Trivial (1 file): direct edit, skip OpenSpec
+    - Brainstorm: brainstorming → writing-plans
+    - Full reference: .agents/rules/workflow/refs/superpowers-openspec-integration.md
