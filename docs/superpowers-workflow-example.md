@@ -10,7 +10,7 @@
 
 **Agent:** Sisyphus (OpenCode with OMO framework)
 **Mode:** Ultrawork Mode
-**Skills Loaded:** `academyhub-screen`, `academyhub-service`, `react-native-best-practices`, `golang-gin-api`, `golang-error-handling`
+**Skills Loaded:** `frontend-design`, `react-native-best-practices`, `golang-gin-api`, `golang-error-handling`
 
 ---
 
@@ -23,8 +23,8 @@ True Intent: Implementation (explicit)
 Routing: plan → delegate
 
 Skill Check (mandatory):
-✅ academyhub-screen — applies (mobile screen creation)
-✅ academyhub-service — applies (API service creation)
+✅ frontend-design — applies (UI screen creation)
+✅ react-native-best-practices — applies (API service creation)
 ✅ golang-gin-api — applies (backend handler)
 ✅ golang-error-handling — applies (error patterns)
 
@@ -94,7 +94,7 @@ change:
 Task 1: explore
   Goal: Find existing finance module patterns
   Search: finance service files, query patterns, list screens
-  Result: Found 4 matching patterns in academyhub-mobile/src/features/finance/
+  Result: Found 4 matching patterns in {project}-mobile/src/features/finance/
 
 Task 2: explore
   Goal: Find backend DTO patterns
@@ -104,7 +104,7 @@ Task 2: explore
 Task 3: librarian
   Goal: Verify TanStack Query v5 patterns
   Search: atomWithQuery latest patterns, query key conventions
-  Result: Confirmed pattern matches AcademyHub conventions
+  Result: Confirmed pattern matches project conventions
 
 Duration: 1m 52s (all parallel)
 ```
@@ -129,7 +129,7 @@ Task Graph (parallel execution):
 
 Skills per Task:
 - Backend: golang-gin-api, golang-error-handling, golang-security
-- Mobile: academyhub-screen, academyhub-service, react-native-best-practices
+- Mobile: frontend-design, react-native-best-practices
 - Bruno: bruno-api-testing
 
 Estimated Duration: 22-28 minutes
@@ -163,7 +163,7 @@ Duration: 8m 34s
 ### Mobile Agent (Sisyphus-Junior)
 ```
 [DELEGATION] category="visual-engineering"
-Skills: ["academyhub-screen", "academyhub-service", "react-native-best-practices"]
+Skills: ["frontend-design", "react-native-best-practices"]
 
 Files Created:
 ✅ src/features/finance/screens/ExpenditureCategoryListScreen.tsx
@@ -190,7 +190,7 @@ Duration: 14m 12s
 Skills: ["bruno-api-testing"]
 
 Files Updated:
-✅ academyhub-bruno/Mobile App/finance/expenditure-categories/
+✅ {project}-bruno/Mobile App/finance/expenditure-categories/
   ├── list.bru
   ├── create.bru
   ├── update.bru
@@ -304,8 +304,8 @@ Every request goes through intent classification before any work begins:
 ### 2. Skill Loading
 MANDATORY skill check before any response:
 - Backend work → `golang-gin-api`, `golang-error-handling`
-- Mobile screen → `academyhub-screen`, `react-native-standard-list`
-- Mobile service → `academyhub-service`, `react-native-best-practices`
+- Mobile screen → `frontend-design`, `visual-engineering`
+- Mobile service → `react-native-best-practices`
 
 ### 3. Parallel Delegation
 Independent tasks run simultaneously:
@@ -344,7 +344,7 @@ Three-layer optimization active throughout:
 ## File Structure (Post-Execution)
 
 ```
-academyhub/
+{project}/
 ├── .sisyphus/
 │   ├── plans/
 │   │   └── change-002-finance-expenditure-category.md
@@ -360,7 +360,7 @@ academyhub/
 │   └── specs/
 │       └── expenditure-category-api.yaml
 │
-├── academyhub-backend/
+├── {project}-backend/
 │   └── internal/
 │       ├── domain/expenditure_category.go
 │       ├── dto/expenditure_category.go
@@ -368,7 +368,7 @@ academyhub/
 │       ├── service/expenditure_category_service.go
 │       └── handler/expenditure_category_handler.go
 │
-├── academyhub-mobile/
+├── {project}-mobile/
 │   └── src/features/finance/
 │       ├── screens/
 │       │   ├── ExpenditureCategoryListScreen.tsx
@@ -382,7 +382,7 @@ academyhub/
 │           ├── query.ts
 │           └── index.ts
 │
-└── academyhub-bruno/
+└── {project}-bruno/
     └── Mobile App/finance/expenditure-categories/
         ├── list.bru
         ├── create.bru

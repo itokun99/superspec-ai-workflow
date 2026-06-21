@@ -73,7 +73,7 @@ User: "Create feature Z"
 ├──→ [Phase 3: IMPLEMENT]
 │   Sisyphus: Decompose → Delegate
 │   → task(category="unspecified-high", load_skills=["golang-gin-api"], ...)
-│   → task(category="visual-engineering", load_skills=["academyhub-screen"], ...)
+│   → task(category="visual-engineering", load_skills=["frontend-design"], ...)
 │   → Superpowers: TDD cycle (RED → GREEN → REFACTOR)
 │
 └──→ [Phase 4: FINISH]
@@ -130,10 +130,10 @@ User: "Fix bug on page Y"
 ### Priority System (Conflict Resolution)
 
 ```
-User instructions > AcademyHub AGENTS.md rules > OpenSpec artifacts > Superpowers skills > Default behavior
+User instructions > AGENTS.md rules > OpenSpec artifacts > Superpowers skills > Default behavior
 ```
 
-If there is a conflict, AcademyHub architectural rules ALWAYS win (per SUPREME LAW in workflow/main.md).
+If there is a conflict, project architectural rules ALWAYS win (per SUPREME LAW).
 
 ## Current Setup Status
 
@@ -143,6 +143,6 @@ If there is a conflict, AcademyHub architectural rules ALWAYS win (per SUPREME L
 | **OpenSpec CLI** | ✅ v1.3.1 | Installed globally |
 | **OpenSpec commands** | ✅ 4 commands | `.opencode/commands/opsx-*` |
 | **OpenSpec skills** | ✅ 4 skills | `.opencode/skills/openspec-*` |
-| **OpenSpec config** | ✅ Configured | `openspec/config.yaml` with AcademyHub context |
+| **OpenSpec config** | ✅ Configured | `openspec/config.yaml` with project context |
 | **Superpowers plugin** | ✅ Added | `opencode.json` now has plugin entry |
 | **Superpowers bridge schema** | ⏳ Optional | Community schema `superpowers-bridge` |

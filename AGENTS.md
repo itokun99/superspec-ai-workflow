@@ -1,6 +1,6 @@
-# AcademyHub - AI Agent Guidelines
+# Project Name — AI Agent Guidelines
 
-educational institution management app. Monorepo: mobile + backend + frontend.
+describe your project here. Monorepo: mobile + backend + frontend.
 
 > **AI: Skills now located in `.agents/skills/` directory.**
 
@@ -10,42 +10,39 @@ educational institution management app. Monorepo: mobile + backend + frontend.
 
 | Project | Stack |
 |---------|-------|
-| `academyhub-mobile` | React Native + Jotai + TanStack Query + RN Paper |
-| `academyhub-backend` | Go + Gin + GORM + PostgreSQL + Redis |
-| `academyhub-frontend` | Next.js 15 + Redux Toolkit + RTK Query + shadcn/ui |
+| `{project-name}-mobile` | React Native + state management + query library + UI library |
+| `{project-name}-backend` | Go + framework + ORM + PostgreSQL + Redis |
+| `{project-name}-frontend` | Next.js + state management + UI library |
 
 ---
 
-## 🤖 OPENCODE + OMO AGENT DIRECTIVES
+## OPENCODE + OMO AGENT DIRECTIVES
 
-Elite Autonomous AI Engineer operating in "AcademyHub" repo. Primary directive: write high-quality, production-ready code.
+Elite Autonomous AI Engineer operating in this repo. Primary directive: write high-quality, production-ready code.
 
-### 🧱 1. FIREWALL PROTOCOL (CRITICAL BOUNDARIES)
+### 1. FIREWALL PROTOCOL (CRITICAL BOUNDARIES)
 Jurisdiction STRICTLY LIMITED to:
-- ✅ `@academyhub-backend/`
-- ✅ `@academyhub-mobile/`
-- ✅ `@academyhub-frontend/`
-
-**📁 COLLECTION DIRECTORY (KEEP SYNCHRONIZED):**
-- 🔄 `@academyhub-bruno/` - API collection that MUST be kept synchronized with `@academyhub-backend/`. Provided to clients/frontend teams for API documentation and testing.
+- ✅ `{project-name}-backend/`
+- ✅ `{project-name}-mobile/`
+- ✅ `{project-name}-frontend/`
 
 **❌ STRICTLY PROHIBITED (DO NOT TOUCH):**
 - ❌ `.github/` (Never touch CI/CD workflows)
 
-### 🎯 2. SUB-AGENT DELEGATION (OMNI-ROUTING)
+### 2. SUB-AGENT DELEGATION (OMNI-ROUTING)
 When delegating task to sub-agent (e.g., Sisyphus-Junior):
 1. **Mandatory Parameter:** MUST explicitly include `"run_in_background": false` in JSON payload to ensure synchronous execution and prevent timeouts.
 2. **Context Passing:** Always pass core rules from this `AGENTS.md` file as initial instruction.
 3. **No Epic Tasks:** Do not delegate massive/broad tasks. Break down plan into single-file, atomic micro-tasks before delegating.
 
-### 🛠️ 3. CORE REFERENCES
+### 3. CORE REFERENCES
 Always cross-reference before executing:
 - Backend constraints: `@.agents/rules/backend/main.md`
 - Mobile constraints: `@.agents/rules/mobile/main.md`
 - Frontend constraints: `@.agents/rules/frontend/main.md`
 - Execution workflows: `@.agents/rules/workflow/main.md`
 
-### 🧱 4. CLEAN ARCHITECTURE ENFORCEMENT (NON-NEGOTIABLE)
+### 4. CLEAN ARCHITECTURE ENFORCEMENT (NON-NEGOTIABLE)
 
 **These architectural directives are STRICTLY ENFORCED and NON-NEGOTIABLE. Violations rejected immediately.**
 
@@ -104,7 +101,7 @@ Wait for user instruction before proceeding
 
 ---
 
-## 📝 SESSION LOGGING PROTOCOL
+## SESSION LOGGING PROTOCOL
 
 **Mandatory for multi-step tasks:**
 - Create session file at start: `.sisyphus/sessions/session-{topic}-{date}.md`
@@ -139,20 +136,20 @@ Wait for user instruction before proceeding
 
 ---
 
-## 🛠️ AVAILABLE SKILLS & USAGE GUIDE
+## AVAILABLE SKILLS & USAGE GUIDE
 
-**Skills location:** `.agents/skills/` (31 skills installed)
-**Master mapping:** `.agents/rules/workflow/refs/skills-integration.md` (source of truth)
+**Skills location:** `.agents/skills/` (N skills installed)
+**Master mapping:** `.agents/rules/workflow/refs/skills-integration.md` (source of truth — customize for your project)
 
 ### Skill Categories
 
 | Category | Skills | When to Use |
 |----------|--------|-------------|
-| **Golang** | golang-pro, golang-patterns, golang-security, golang-naming, golang-lint, golang-gin-api, golang-error-handling, golang-documentation, golang-dependency-injection, golang-context, golang-data-structures, golang-code-style, golang-concurrency | Backend endpoint, service, repository creation |
-| **React Native** | react-native-standard-list, vercel-react-native-skills, react-native-best-practices | Mobile list components, performance optimization |
-| **AcademyHub-Specific** | academyhub-component, academyhub-service, academyhub-crud, academyhub-screen, academyhub-debug | Mobile features, debugging, CRUD scaffolding |
+| **Golang** | golang-pro, golang-patterns, golang-security, golang-naming, golang-gin-api, golang-error-handling, golang-dependency-injection, golang-context, golang-code-style, golang-concurrency | Backend endpoint, service, repository creation |
+| **React Native** | react-native-standard-list, react-native-best-practices | Mobile list components, performance optimization |
+| **Project-Specific** | (example) frontend-design, debugging, visual-engineering | Replace with your project's custom skills |
 | **Database** | postgresql-optimization, postgresql-expert, database-migrations | Query optimization, schema changes |
-| **General** | refactor, frontend-design, enhance-prompt, prompt-builder, documentation-writer, find-skills, bruno-api-testing | Refactoring, documentation, API collections |
+| **General** | refactor, frontend-design, find-skills | Refactoring, documentation, discovery |
 
 ### Skill Invocation Principle
 
@@ -172,10 +169,10 @@ When delegating to sub-agents, specify which skills to load:
 task(category="unspecified-high", load_skills=["golang-gin-api", "golang-error-handling", "golang-security"], ...)
 
 // Mobile screen
-task(category="visual-engineering", load_skills=["academyhub-screen", "react-native-standard-list"], ...)
+task(category="visual-engineering", load_skills=["frontend-design", "react-native-standard-list"], ...)
 
 // Debug issue
-task(category="quick", load_skills=["academyhub-debug"], ...)
+task(category="quick", load_skills=["debugging"], ...)
 ```
 
 ### Quick Reference
@@ -183,15 +180,15 @@ task(category="quick", load_skills=["academyhub-debug"], ...)
 | Task Type | Primary Skills | Cross-Reference |
 |-----------|---------------|-----------------|
 | Create Go handler | `golang-gin-api`, `golang-error-handling` | `backend/refs/clean-architecture.md` |
-| Create mobile screen | `academyhub-screen`, `react-native-standard-list` | `mobile/refs/separation-of-concerns.md` |
-| Create mobile form | `academyhub-screen`, `academyhub-component` | `mobile/refs/enhancements-admission-refactor.md` |
-| Create API service | `academyhub-service`, `react-native-best-practices` | `mobile/refs/api-mapping.md` |
-| Debug RN issue | `academyhub-debug` | `mobile/refs/debugging.md` |
+| Create mobile screen | `frontend-design`, `react-native-standard-list` | `mobile/refs/separation-of-concerns.md` |
+| Create mobile form | `frontend-design`, `visual-engineering` | `mobile/refs/ui-patterns.md` |
+| Create API service | `react-native-best-practices` | `mobile/refs/api-mapping.md` |
+| Debug RN issue | `debugging` | `mobile/refs/debugging.md` |
 | Database migration | `database-migrations`, `postgresql-expert` | `backend/refs/database-migrations.md` |
 
 ---
 
-## 📊 TOKEN OPTIMIZATION STACK
+## TOKEN OPTIMIZATION STACK
 
 3-layer optimization: RTK → OMNI → Caveman. **Full rules in global `~/.config/opencode/AGENTS.md`.**
 
@@ -200,10 +197,10 @@ task(category="quick", load_skills=["academyhub-debug"], ...)
 ## Build Commands
 
 ```bash
-# Mobile (academyhub-mobile/)
+# Mobile ({project-name}-mobile/)
 yarn start | yarn android | yarn ios | yarn lint | yarn test
 
-# Backend (academyhub-backend/)
+# Backend ({project-name}-backend/)
 go run cmd/server/main.go | go build ./... | go mod tidy
 ```
 
@@ -214,18 +211,20 @@ Before marking any task complete, run:
 go build ./...
 
 # Mobile
-cd academyhub-mobile && yarn tsc --noEmit
+cd {project-name}-mobile && yarn tsc --noEmit
 ```
 
 ---
 
-## Mobile Critical Rules (enforced via .agents/rules/mobile/main.md)
+## Mobile Platform Rules (Example — customize per project)
 
-- **STRICT STYLING ENFORCEMENT**: Use design tokens exclusively—NEVER hardcode colors, spacing, or typography. Utilize global components from `@core/styles` and `appStyles`.
-- **COMPONENT HIERARCHY & REUSABILITY**: Leverage global components (`StandardCard`, `StandardListItem`) with proper elevation (Surface with touchableRipple borderless).
-- **STRICT UI LIBRARY COMPLIANCE**: Use `@features/_global/components/image` wrapper (not raw NitroImage) and React Native Paper v5 elevated components.
-- **SEPARATION OF CONCERNS**: Isolate business logic from UI components using TanStack Query atoms/services, maintain clear presentation vs. container components.
-- **HEAVY LOGIC ISOLATION**: Extract complex computations/parsing to pure utility functions, avoid heavy calculations within render methods.
+Project-specific rules enforced via `.agents/rules/mobile/main.md`:
+
+- **STRICT STYLING ENFORCEMENT**: Use design tokens exclusively — never hardcode colors, spacing, or typography.
+- **COMPONENT HIERARCHY & REUSABILITY**: Leverage shared component library with consistent elevation and interaction patterns.
+- **UI LIBRARY COMPLIANCE**: Use project's designated UI framework components, not raw alternatives.
+- **SEPARATION OF CONCERNS**: Isolate business logic from UI components using query/client state management.
+- **HEAVY LOGIC ISOLATION**: Extract complex computations to pure utility functions outside render methods.
 
 ## Zero TypeScript Errors Policy
 **ALL TypeScript errors MUST be resolved before completing work.**
@@ -233,32 +232,32 @@ cd academyhub-mobile && yarn tsc --noEmit
 - No `@ts-ignore` or `as any` suppressions allowed
 - Prevents accumulation of technical debt
 
-## RBAC Quick Reference
+## RBAC Quick Reference (Example Pattern)
 
 - Hook: `useRbacPermissions()` → `hasPermission`, `canCreate`, `canUpdate`, `canDelete`, `getAccessLevel`
 - Guard: `<PermissionGuard permissionKey="module.feature" requiredLevel={AccessLevel.FULL}>`
 - Badge: `<ReadOnlyBadge accessLevel={accessLevel} />`
-- Format: `module.feature_name` (e.g. `student.data_student`)
+- Format: `module.feature_name` (e.g. `module.data_item`)
 - Levels: F=Full, V=View, R=Restricted, -=None
 
 ### Cache Strategy
 - **Backend Redis:** 15 min TTL (configurable via `CacheTTLSeconds`)
-- **Mobile TanStack Query:** 5 min staleTime + 10 min gcTime
-- **Mobile MMKV:** Persistent offline cache for user profile
+- **Mobile query client:** 5 min staleTime + 10 min gcTime
+- **Mobile local storage:** Persistent offline cache for user profile
 
 ### Permission Key Format
-Format: `module.feature_name` (e.g. `student.data_student`)
-Supports wildcard matching: `student.*` for all student permissions
+Format: `module.feature_name` (e.g. `module.data_item`)
+Supports wildcard matching: `module.*` for all module permissions
 
 ### Middleware Architecture
 - **Route-level:** `requirePermission("module.feature", "full")` blocks at HTTP level
 - **Handler-level:** `rbacService.GetAccessLevel()` enables data filtering
 
 ### Database Architecture
-`role_permissions` table includes `academyhub_id` for multi-tenant permission overrides
+`role_permissions` table includes `{project-name}_id` for multi-tenant permission overrides
 
 ### API Integration
-`/api/v1/profile` returns user data + `accessible_academyhub` array for context switching
+`/api/v1/profile` returns user data + `accessible_{project_name}` array for context switching
 
 - Full docs: `notes/docs/rbac-reference.md`
 
@@ -269,13 +268,11 @@ Supports wildcard matching: `student.*` for all student permissions
 - Archives: `notes/archives/`
 - Rules: `.agents/rules/` (auto-loaded — source of truth)
 - Skills: `.agents/skills/` (on-demand)
-- RBAC ref: `notes/docs/rbac-reference.md`
-- Nav: `academyhub-mobile/src/features/_root/components/navigation/UnifiedNavigation.tsx`
-- Dashboard: `academyhub-mobile/src/features/_global/screens/UnifiedDashboardScreen.tsx`
+- Project-specific docs: `notes/docs/`
 
 ---
 
-## 🔄 Continuous Rule Enhancement
+## Continuous Rule Enhancement
 
 After plan execution, notepad insights are automatically analyzed.
 
@@ -296,4 +293,4 @@ After plan execution, notepad insights are automatically analyzed.
 
 ---
 
-**Bilingual codebase (EN + ID). Always use i18n for UI strings.**
+**Internationalized codebase. Always use i18n for UI strings.**

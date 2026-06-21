@@ -1,20 +1,20 @@
 schema: spec-driven
 
 context: |
-  AcademyHub - educational institution Management System
-  Monorepo: academyhub-mobile (React Native), academyhub-backend (Go), academyhub-frontend (Next.js)
+  Multi-service monorepo project with AI-driven development workflow.
+  Monorepo: mobile (React Native), backend (Go), frontend (Next.js)
 
   Tech Stack:
-  - Backend: Go 1.25, Gin, GORM, PostgreSQL 14+, Redis 7+, JWT
-  - Mobile: React Native 0.80, TypeScript, RN Paper v5, Jotai, TanStack Query
-  - Frontend: Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Redux Toolkit
-  - RBAC: 7 roles (admin, teacher, guardian, student, partner, doctor, security)
-  - Bahasa: Bilingual (EN + ID), UI strings via i18n
+  - Backend: Go, Gin, GORM, PostgreSQL, Redis, JWT
+  - Mobile: React Native, TypeScript, UI framework, state management
+  - Frontend: Next.js, TypeScript, Tailwind CSS, component library
+  - RBAC: Role-based access control with granular permissions
+  - i18n: Bilingual support
 
   Key Rules Hierarchy:
-  1. User instructions > AcademyHub AGENTS.md > .agents/rules/* > .agents/skills/* > .github/
-  2. RULES > SKILLS - AcademyHub architectural rules ALWAYS override skill suggestions
-  3. SUPREME LAW - Backend Clean Architecture (Handler→DTO→Service→Repo) is non-negotiable
+  1. User instructions > AGENTS.md > .agents/rules/* > .agents/skills/* > .github/
+  2. RULES > SKILLS - Project architectural rules ALWAYS override skill suggestions
+  3. SUPREME LAW - Clean Architecture layers (Handler→DTO→Service→Repo) are non-negotiable
 
 rules:
   proposal:
@@ -60,7 +60,7 @@ rules:
       - .agents/rules/backend/refs/database-guardrails.md (GORM usage, query safety)
       - .agents/rules/backend/refs/database-migrations.md (Goose single-file format, Expand→Migrate→Contract)
       - .agents/rules/backend/refs/code-splitting-error-handling.md (300-line limit, error types, RBAC seeding)
-      - .agents/rules/backend/refs/best-practices.md (AcademyHub-specific patterns)
+      - .agents/rules/backend/refs/best-practices.md (project-specific patterns)
       - .agents/rules/backend/refs/backend-scripts.md (script usage and conventions)
     - Mobile design MUST reference:
       - .agents/rules/mobile/refs/ui-purity.md (Surface mode="flat", design tokens)
@@ -85,8 +85,8 @@ rules:
     - Break into atomic chunks per layer (backend/mobile/frontend)
     - Each task must have verification criteria
     - Backend tasks: rtk go build ./... && rtk golangci-lint run ./... && rtk go test ./...
-    - Mobile tasks: cd academyhub-mobile && yarn tsc --noEmit
-    - Frontend tasks: cd academyhub-frontend && rtk pnpm run build
+    - Mobile tasks: cd {project-name}-mobile && yarn tsc --noEmit
+    - Frontend tasks: cd {project-name}-frontend && rtk pnpm run build
 
   verification:
     - Evidence files required in .sisyphus/evidence/ for each task
@@ -96,9 +96,9 @@ rules:
 
   skills:
     - Backend tasks: load golang-gin-api, golang-error-handling, golang-security
-    - Mobile screen: load academyhub-screen, react-native-standard-list
-    - Mobile service: load academyhub-service, react-native-best-practices
-    - Mobile debug: load academyhub-debug (MANDATORY react-native-debugger-mcp before fixing)
+    - Mobile screen: load frontend-design, visual-engineering
+    - Mobile service: load react-native-best-practices
+    - Mobile debug: load debugging (MANDATORY connect debugger before fixing)
     - Full reference: .agents/rules/workflow/refs/skills-integration.md
 
   superpowers-integration:

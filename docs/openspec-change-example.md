@@ -92,7 +92,7 @@ Implement a complete student attendance tracking module across backend API, mobi
 ### MODIFIED Requirements
 
 - **MODIFIED** `role_permissions` table — Added `attendance.*` permission keys to seed data
-- **MODIFIED** `academyhub-mobile/src/features/_root/components/navigation/UnifiedNavigation.tsx` — Added attendance menu item for teacher/guardian roles
+- **MODIFIED** `{project-name}-mobile/src/features/_root/components/navigation/UnifiedNavigation.tsx` — Added attendance menu item for teacher/guardian roles
 - **MODIFIED** `.agents/rules/backend/refs/clean-architecture.md` — Added attendance module as example in DTO patterns
 
 ---
@@ -234,7 +234,7 @@ src/features/attendance/
 - **Tool:** `/opsx:apply` (OpenSpec)
 - **Delegation:** 4 parallel `task()` calls with category + skills
   - Backend: `category="unspecified-high", load_skills=["golang-gin-api", "golang-error-handling"]`
-  - Mobile: `category="visual-engineering", load_skills=["academyhub-screen", "react-native-standard-list"]`
+  - Mobile: `category="visual-engineering", load_skills=["frontend-design", "visual-engineering"]`
   - Frontend: `category="visual-engineering", load_skills=["frontend-design"]`
   - Bruno: `category="quick", load_skills=["bruno-api-testing"]`
 - **Duration:** 18m 22s

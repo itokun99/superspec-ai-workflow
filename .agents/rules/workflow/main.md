@@ -1,7 +1,7 @@
 # 🔄 WORKFLOW & EXECUTION PROTOCOLS
 
 ### 🏛️ SUPREME LAW OVERRIDE (MANDATORY)
-**The AcademyHub Architectural Rules ALWAYS OVERRIDE any generic advice or code patterns suggested by AI skills, including the 9 newly added skills.** If a skill suggests standard patterns that conflict with AcademyHub Clean Architecture, RTK usage, or workflow protocols, the agent MUST follow AcademyHub rules exclusively.
+**Project architectural rules ALWAYS OVERRIDE any generic advice or code patterns suggested by AI skills.** If a skill suggests standard patterns that conflict with project architecture, RTK usage, or workflow protocols, the agent MUST follow project rules exclusively.
 
 ## 🌊 PARALLEL EXECUTION WAVES
 
@@ -94,24 +94,18 @@ To maximize efficiency and maintain consistency with modern development practice
 
 This rule applies to ALL tool usage including but not limited to: `fd`, `rg`, `bat`, `eza`, `jq`, `rtk` commands, database queries, API calls, and custom scripts.
 
-### 📋 MOBILE ENDPOINT REGISTRATION WORKFLOW
+### 📋 API ENDPOINT REGISTRATION WORKFLOW
 
-When working with mobile-specific endpoints, follow this registration workflow:
+When working with new API endpoints, follow your project's router registration pattern (typically in `cmd/server/main.go` or router setup file). Register routes under the appropriate API group with required middleware (auth, RBAC, etc.).
 
-1. **Handler Implementation**: Create mobile handlers in `@academyhub-backend/internal/handler/mobile/`
-2. **Route Registration**: Register mobile routes in `@academyhub-backend/cmd/server/main.go` under the `mobileApiGroup` section (lines 480-487)
-3. **Mobile Service Updates**: Update `@academyhub-mobile/src/core/services/` to use `/api/mobile/v1/` base URL
-4. **Bruno Collection**: Ensure endpoints are documented in `@academyhub-bruno/Mobile App/` with proper module organization
-
-**Key Registration Pattern in main.go**:
+**Example Pattern**:
 ```go
-// Mobile-specific routes
-mobileApiGroup := router.Group("/api/mobile")
-mobileApiGroup.Use(authMiddleware, contextSwitcherMiddleware)
+// API routes with middleware
+apiGroup := router.Group("/api/v1")
+apiGroup.Use(authMiddleware)
 {
-    mobileProfileHandler.RegisterRoutesWithRBAC(mobileApiGroup, gin.HandlerFunc(func(c *gin.Context) { c.Next() }), rbacMiddleware)
-    mobileAuthHandler.RegisterRoutesWithRBAC(mobileApiGroup, gin.HandlerFunc(func(c *gin.Context) { c.Next() }), rbacMiddleware)
-    mobilecanteenHandler.RegisterRoutesWithRBAC(mobileApiGroup, gin.HandlerFunc(func(c *gin.Context) { c.Next() }), rbacMiddleware)
+    profileHandler.RegisterRoutesWithRBAC(apiGroup, gin.HandlerFunc(func(c *gin.Context) { c.Next() }), rbacMiddleware)
+    authHandler.RegisterRoutesWithRBAC(apiGroup, gin.HandlerFunc(func(c *gin.Context) { c.Next() }), rbacMiddleware)
 }
 ```
 
@@ -638,8 +632,8 @@ All 5 reviews MUST pass for final completion:
 
 **CONCRETE EXAMPLES**
 - Backend endpoint: load golang-gin-api + golang-error-handling + golang-security
-- Mobile screen: load academyhub-screen + react-native-standard-list
-- Debug issue: load academyhub-debug
+- Mobile screen: load frontend-design + visual-engineering
+- Debug issue: load debugging skill
 
 ### 📊 10. POST-EXECUTION ANALYSIS (NOTEPAD ANALYZER)
 

@@ -1,8 +1,8 @@
-# AcademyHub — Educational Institution Management System
+# superspec-ai-workflow — AI-Driven Development Blueprint
 
 <p align="center">
-  <strong>Management Information System for Educational Institutions</strong><br>
-  <em>Complete management solution for educational institutions with mobile app, web dashboard, and REST API</em>
+  <strong>AI-Assisted Monorepo Development Workflow</strong><br>
+  <em>Blueprint for building multi-platform applications using OpenCode + OMO + OpenSpec + Superpowers</em>
 </p>
 
 <p align="center">
@@ -11,19 +11,21 @@
   <a href="#features">Features</a> •
   <a href="#quick-start">Quick Start</a> •
   <a href="#architecture">Architecture</a> •
-  <a href="#documentation">Documentation</a>
+  <a href="#ai-workflow-architecture">AI Workflow</a>
 </p>
 
 ---
 
 ## Overview
 
-**AcademyHub** is a comprehensive management system for educational institutions built as a monorepo containing:
+This repository demonstrates an **AI-assisted development workflow** for building multi-platform applications as a monorepo containing:
 
-- **Mobile App** — Cross-platform React Native app for students, parents, teachers, and staff
-- **Web Dashboard** — Next.js admin panel with 31 modules and 50+ pages
-- **REST API** — Go backend with Clean Architecture, supporting 30+ feature modules
+- **Mobile App** — Cross-platform React Native app for end-users
+- **Web Dashboard** — Next.js admin panel
+- **REST API** — Go backend with Clean Architecture
 - **API Collection** — Bruno API testing collection (YAML-based, git-friendly)
+
+The workflow itself — powered by OpenCode, OMO agent orchestration, OpenSpec change management, and Superpowers skills — is the main artifact. Fork this repo to bootstrap your own AI-driven development pipeline.
 
 ---
 
@@ -31,11 +33,11 @@
 
 | Project | Technology | Description |
 |---------|------------|-------------|
-| [`academyhub-mobile`](./academyhub-mobile) | React Native 0.80 + TypeScript | Mobile app for iOS/Android with role-based access |
-| [`academyhub-frontend`](./academyhub-frontend) | Next.js 16 + Tailwind CSS | Web admin dashboard with 31 modules |
-| [`academyhub-backend`](./academyhub-backend) | Go 1.25 + Gin + GORM | REST API with Clean Architecture |
-| [`academyhub-bruno`](./academyhub-bruno) | Bruno (YAML) | API testing collection |
-| [`academyhub-regional`](./academyhub-regional) | Go | Regional data service |
+| `{project-name}-mobile` | React Native + TypeScript | Mobile app for iOS/Android with role-based access |
+| `{project-name}-frontend` | Next.js + Tailwind CSS | Web admin dashboard |
+| `{project-name}-backend` | Go + Gin + GORM | REST API with Clean Architecture |
+| `{project-name}-bruno` | Bruno (YAML) | API testing collection |
+| `{project-name}-regional` | Go | Regional data service |
 
 ---
 
@@ -44,12 +46,12 @@
 ### Backend
 | Component | Technology |
 |-----------|------------|
-| Language | Go 1.25.0 |
-| Framework | Gin v1.11.0 |
-| ORM | GORM v1.31.1 |
-| Database | PostgreSQL 14+ |
-| Cache | Redis 7+ |
-| Search | Typesense 27+ |
+| Language | Go |
+| Framework | Gin |
+| ORM | GORM |
+| Database | PostgreSQL |
+| Cache | Redis |
+| Search | Typesense |
 | Auth | JWT (golang-jwt) |
 | Push | Firebase FCM |
 | Storage | AWS S3 / DigitalOcean Spaces / SeaweedFS |
@@ -57,11 +59,11 @@
 ### Mobile
 | Component | Technology |
 |-----------|------------|
-| Framework | React Native CLI 0.80.2 |
-| Language | TypeScript 5.0.4 |
-| UI | React Native Paper v5 |
+| Framework | React Native CLI |
+| Language | TypeScript |
+| UI | React Native Paper |
 | State | Jotai (client) + TanStack Query (server) |
-| Navigation | React Navigation v7 |
+| Navigation | React Navigation |
 | Forms | React Hook Form + Zod |
 | Storage | MMKV |
 | Maps | React Native Maps |
@@ -70,9 +72,9 @@
 ### Frontend
 | Component | Technology |
 |-----------|------------|
-| Framework | Next.js 16.1.6 |
-| Language | TypeScript 5.9.3 |
-| Styling | Tailwind CSS 3.4.0 |
+| Framework | Next.js |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
 | Components | shadcn/ui (Radix UI) |
 | State | Redux Toolkit + RTK Query |
 | Forms | React Hook Form + Zod |
@@ -83,36 +85,27 @@
 
 ## Features
 
-### Core Modules
+### AI-Assisted Development Workflow
 
-| Module | Mobile | Web | API |
-|--------|--------|-----|-----|
-| **Authentication** | ✅ | ✅ | ✅ |
-| **Student Management** | ✅ | ✅ | ✅ |
-| **Academic** | ✅ | ✅ | ✅ |
-| **Finance** | ✅ | ✅ | ✅ |
-| **Canteen/Cooperative** | ✅ | ✅ | ✅ |
-| **Attendance** | ✅ | ✅ | ✅ |
-| **Violation** | ✅ | ✅ | ✅ |
-| **Permissions** | ✅ | ✅ | ✅ |
-| **Health** | ✅ | ✅ | ✅ |
-| **New Student Admission** | ✅ | ✅ | ✅ |
-| **Communication** | ✅ | ✅ | ✅ |
-| **HR Management** | ✅ | ✅ | ✅ |
-| **Role-Based Access Control** | ✅ | ✅ | ✅ |
-| **Push Notifications** | ✅ | - | ✅ |
-| **Media Upload** | ✅ | ✅ | ✅ |
-| **Export Reports** | - | ✅ | ✅ |
+| Capability | Tooling | Benefit |
+|------------|---------|---------|
+| **Intent-Based Planning** | Prometheus agent + OpenSpec propose | Specs written before code |
+| **Parallel Research** | Explore + Librarian agents | 3-5 parallel codebase searches |
+| **Skill-Guided Execution** | Superpowers (TDD, debugging, etc.) | Repeatable quality |
+| **Evidence-Based Verification** | Build + test + manual QA | No claims without proof |
+| **Change Audit Trail** | OpenSpec archive | Every change documented |
+| **Token Optimization** | RTK + OMNI + Caveman stack | 60-90% context savings |
 
-### User Roles
+### AI Workflow Roles
 
-- **Admin** — Full system access (16+ modules)
-- **Teacher** — Academic, attendance, grades
-- **Guardian** (Parent) — Student info, finance (read-only), visits
-- **Student** — Personal data, schedules, grades
-- **Partner** — Canteen operations
-- **Doctor** — Health clinic management
-- **Security** — Exit permits, security
+| Role | Agent | Responsibility |
+|------|-------|----------------|
+| **Orchestrator** | Sisyphus | Decompose, delegate, verify — never executes directly |
+| **Strategic Planner** | Prometheus | Interview, explore, produce detailed plans |
+| **Master Executor** | Atlas | Execute verified plans with checkpoints |
+| **Research** | Explore / Librarian | Codebase grep, external reference search |
+| **Reviewer** | Momus / Metis / Oracle | Plan validation, code review, gap analysis |
+| **Deep Worker** | Hephaestus | End-to-end for architectural work |
 
 ---
 
@@ -121,22 +114,47 @@
 ### Prerequisites
 
 - **Node.js** >= 18
-- **Go** >= 1.25.0
+- **Go** >= 1.25
 - **PostgreSQL** >= 14
 - **Redis** >= 7
 - **Docker** (optional, for local services)
+- **OpenCode** (or Claude Code) — AI coding agent
+- **OpenSpec CLI** — change management
 
-### 1. Clone Repository
+### 1. Clone & Fork
 
 ```bash
 git clone <repository-url>
-cd academyhub
+cd {project-name}
 ```
 
-### 2. Setup Backend
+### 2. Install AI Workflow Tooling
 
 ```bash
-cd academyhub-backend
+# OpenCode
+npm install -g @opencode/cli
+
+# OpenSpec
+npm install -g openspec
+
+# Verify
+opencode --version
+openspec --version
+```
+
+### 3. Initialize Project-Specific Skills
+
+```bash
+# Bootstrap AI workflow configuration
+# Modify .agents/skills/ and .agents/rules/ for your project
+
+# See AGENTS.md for full setup guide
+```
+
+### 4. Setup Backend
+
+```bash
+cd {project-name}-backend
 
 # Copy environment
 cp env.example .env
@@ -144,7 +162,7 @@ cp env.example .env
 # Install dependencies
 go mod download
 
-# Run with Docker Compose (PostgreSQL + Redis + Typesense + SeaweedFS)
+# Run with Docker Compose (PostgreSQL + Redis + Typesense)
 docker-compose -f docker-compose.local.yml up -d
 
 # Run migrations
@@ -157,10 +175,10 @@ docker-compose -f docker-compose.local.yml up -d
 ./scripts/run-local.sh
 ```
 
-### 3. Setup Mobile
+### 5. Setup Mobile
 
 ```bash
-cd academyhub-mobile
+cd {project-name}-mobile
 
 # Install dependencies
 yarn install
@@ -170,7 +188,6 @@ cd ios && bundle exec pod install && cd ..
 
 # Create environment
 cp .env.example .env
-# Edit .env with API_BASE_URL=http://localhost:8080
 
 # Start Metro
 yarn start
@@ -182,10 +199,10 @@ yarn android
 yarn ios
 ```
 
-### 4. Setup Frontend
+### 6. Setup Frontend
 
 ```bash
-cd academyhub-frontend
+cd {project-name}-frontend
 
 # Install dependencies
 npm install
@@ -197,14 +214,14 @@ cp .env.development .env.local
 npm run dev
 ```
 
-### 5. API Testing (Bruno)
+### 7. API Testing (Bruno)
 
 ```bash
 # Install Bruno
 brew install --cask bruno  # macOS
 
 # Open collection
-bruno open academyhub-bruno
+bruno open {project-name}-bruno
 ```
 
 ---
@@ -247,9 +264,9 @@ src/
 │
 └── features/               # Domain modules
     ├── auth/              # Authentication
-    ├── student/           # Student management
+    ├── main-module/       # Primary domain
     ├── billing/           # Finance
-    └── ...                # 20+ feature modules
+    └── ...                # Feature modules
 ```
 
 ### Frontend (App Router)
@@ -258,10 +275,9 @@ src/
 app/
 ├── (auth)/                # Auth routes (no sidebar)
 ├── dashboard/            # Role-based dashboard
-├── student-management/     # Student management
-├── academic/   # Academic
-├── finance/   # Finance
-└── ...                   # 31 modules total
+├── module-one/           # Module group
+├── module-two/           # Module group
+└── ...                   # Feature modules
 ```
 
 ---
@@ -282,15 +298,6 @@ http://localhost:8080/swagger/index.html
 | v1 | `/api/v1/*` | Web dashboard endpoints |
 | Mobile v1 | `/api/mobile/v1/*` | Mobile-optimized endpoints |
 
-### Demo Credentials
-
-**ROOT AcademyHub:**
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin1.root@example.com | Admin123! |
-| Teacher | teacher1.root@example.com | Teacher123! |
-| Parent | parent1.root@example.com | Parent123! |
-
 ---
 
 ## Documentation
@@ -299,10 +306,10 @@ http://localhost:8080/swagger/index.html
 
 | Document | Location | Description |
 |----------|----------|-------------|
-| Backend README | [`academyhub-backend/README.md`](./academyhub-backend/README.md) | Complete backend guide |
-| Mobile README | [`academyhub-mobile/README.md`](./academyhub-mobile/README.md) | Mobile development guide |
-| Frontend README | [`academyhub-frontend/README.md`](./academyhub-frontend/README.md) | Web dashboard guide |
-| Bruno README | [`academyhub-bruno/README.md`](./academyhub-bruno/README.md) | API testing guide |
+| Backend README | [`{project-name}-backend/README.md`](./{project-name}-backend/README.md) | Backend development guide |
+| Mobile README | [`{project-name}-mobile/README.md`](./{project-name}-mobile/README.md) | Mobile development guide |
+| Frontend README | [`{project-name}-frontend/README.md`](./{project-name}-frontend/README.md) | Web dashboard guide |
+| Bruno README | [`{project-name}-bruno/README.md`](./{project-name}-bruno/README.md) | API testing guide |
 
 ### AI Development Guidelines
 
@@ -363,11 +370,11 @@ This project uses an **AI-driven development workflow** powered by OpenCode + OM
 
 | Step | Tool | Purpose |
 |------|------|---------|
-| **1. Propose** | `/opsx:propose` (OpenSpec) | Structured change proposal with specs, RBAC, API design |
+| **1. Propose** | `/opsx:propose` (OpenSpec) | Structured change proposal with specs, design, task decomposition |
 | **2. Explore** | `task(subagent_type="explore")` | Parallel codebase research (3-5 agents) |
 | **3. Plan** | `task(subagent_type="plan")` (Prometheus) | Task decomposition with dependency graph |
 | **4. Apply** | `/opsx:apply` (OpenSpec) | Delegated execution via category + skills |
-| **5. Verify** | `verification-before-completion` | Build + test + manual QA evidence |
+| **5. Verify** | `verification-before-completion` skill | Build + test + manual QA evidence |
 | **6. Archive** | `/opsx:archive` (OpenSpec) | Change finalized with audit trail |
 
 #### Example Outputs
@@ -392,7 +399,7 @@ Three-layer optimization keeps context efficient:
 ### Backend
 
 ```bash
-cd academyhub-backend
+cd {project-name}-backend
 
 # Run server
 ./scripts/run-local.sh
@@ -410,7 +417,7 @@ go build -o server ./cmd/server
 ### Mobile
 
 ```bash
-cd academyhub-mobile
+cd {project-name}-mobile
 
 # Start Metro
 yarn start
@@ -431,7 +438,7 @@ yarn lint
 ### Frontend
 
 ```bash
-cd academyhub-frontend
+cd {project-name}-frontend
 
 # Dev server
 npm run dev
@@ -451,33 +458,33 @@ npm test
 ## Project Structure
 
 ```
-academyhub/
-├── academyhub-backend/           # Go REST API
+{project-name}/
+├── {project-name}-backend/       # Go REST API
 │   ├── cmd/                 # Entry points
 │   ├── internal/            # Application code
 │   ├── migrations/          # SQL migrations
 │   ├── scripts/             # Dev scripts
 │   └── docs/                # API docs
 │
-├── academyhub-mobile/           # React Native app
+├── {project-name}-mobile/       # React Native app
 │   ├── src/
 │   │   ├── core/           # Infrastructure
 │   │   └── features/       # Domain modules
 │   ├── ios/                # iOS native
 │   └── android/            # Android native
 │
-├── academyhub-frontend/         # Next.js web dashboard
+├── {project-name}-frontend/     # Next.js web dashboard
 │   ├── app/                # App Router
 │   ├── components/         # React components
 │   ├── lib/                # Utilities
 │   └── data/               # Configurations
 │
-├── academyhub-bruno/            # Bruno API collection
+├── {project-name}-bruno/        # Bruno API collection
 │   ├── environments/       # API environments
 │   ├── auth/               # Auth endpoints
 │   └── Mobile App/         # Mobile endpoints
 │
-├── academyhub-regional/  # Regional data service
+├── {project-name}-regional/  # Regional data service
 │
 ├── .agents/                 # AI development rules & skills
 │   ├── rules/              # Coding constraints
@@ -497,7 +504,7 @@ academyhub/
 ### Local Development
 
 ```bash
-cd academyhub-backend
+cd {project-name}-backend
 
 # Start all services
 docker-compose -f docker-compose.local.yml up -d
@@ -516,28 +523,34 @@ docker-compose -f docker-compose.local.yml up -d
 docker-compose up -d
 
 # Frontend
-cd academyhub-frontend
+cd {project-name}-frontend
 docker-compose -f docker-compose-prd.yml up -d
 ```
 
 ---
 
-## Contributing
+## Adapting This Blueprint
 
-1. Create feature branch from `development`
-2. Follow coding standards in [`.agents/rules/`](./.agents/rules/)
-3. Test your changes
-4. Submit PR to `master`
-5. Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
+This repository is a **workflow blueprint**, not a fixed product. To adapt it for your own project:
+
+1. **Replace `{project-name}`** throughout with your project's identifier
+2. **Update `.agents/rules/`** — coding constraints for your tech stack
+3. **Update `.agents/skills/`** — skill definitions for your domain
+4. **Modify AGENTS.md** — agent directives for your architecture
+5. **Swap example docs** in `docs/` with your own OpenSpec changes
+6. **Keep the AI workflow infrastructure** — it's the main value
+
+The AI workflow (OMO + OpenSpec + Superpowers) is framework-agnostic. It works for any language, any stack, any team size.
 
 ---
 
 ## License
 
-Proprietary — All rights reserved.
+MIT — See [LICENSE](./LICENSE) for details.
 
 ---
 
 <p align="center">
-  <strong>AcademyHub</strong> — Empowering educational institutions with modern technology
+  <strong>superspec-ai-workflow</strong> — AI-Driven Development Blueprint<br>
+  <em>Built with OpenCode • OMO • OpenSpec • Superpowers</em>
 </p>
